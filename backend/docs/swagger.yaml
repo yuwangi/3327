@@ -1,0 +1,61 @@
+basePath: /
+definitions:
+  models.QueryRequest:
+    properties:
+      category:
+        type: string
+      keyword:
+        type: string
+    type: object
+host: localhost:8207
+info:
+  contact: {}
+  description: 这是一个高性能的 MongoDB 读取服务中间件，提供数据读取和删除功能，并内置精美的 UI 设计元数据。
+  title: MongoDB 读取服务中间件 API
+  version: "1.0"
+paths:
+  /api/items/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 根据 ID 删除 MongoDB 中的数据，并返回推荐的 UI 设计配置
+      parameters:
+      - description: 项目 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 删除数据
+      tags:
+      - 数据服务
+  /api/items/query:
+    post:
+      consumes:
+      - application/json
+      description: 从 MongoDB 中读取数据，支持按分类过滤和关键词搜索
+      parameters:
+      - description: 查询条件
+        in: body
+        name: query
+        schema:
+          $ref: '#/definitions/models.QueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 读取数据列表
+      tags:
+      - 数据服务
+swagger: "2.0"
